@@ -235,14 +235,27 @@ dsh-prompt-scope/
 
 ### 发布到 npm
 
-包名 `dsh-prompt-scope` 目前可用。登录 npm 后在本目录执行：
+包名 `dsh-prompt-scope` 目前可用。**npmmirror / CNPM 是只读镜像，不能发布**（其注册入口也已关闭）；本包的 `publishConfig.registry` 已指向官方 registry，所以发布只需登录官方 npm：
 
 ```bash
-npm login
-npm publish --access public
+npm login --registry=https://registry.npmjs.org/
+npm publish
 ```
 
-发布后即可用 `dsh plugin --profile web add dsh-prompt-scope` 安装。发布前请把 `package.json` 的 `version` 递增。
+没有浏览器登录条件时，可用 npm 网站生成的 Access Token：
+
+```bash
+npm config set //registry.npmjs.org/:_authToken <token>
+npm publish
+```
+
+发布后验证：
+
+```bash
+npm view dsh-prompt-scope version --registry=https://registry.npmjs.org/
+```
+
+之后即可用 `dsh plugin --profile web add dsh-prompt-scope` 安装；npmmirror 同步后，国内镜像也能装到。发布前请把 `package.json` 的 `version` 递增。
 
 欢迎 issue / PR：<https://github.com/CdLoveWm/dsh-prompt-scope/issues>
 
