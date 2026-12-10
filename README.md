@@ -28,7 +28,7 @@
 - DeepSeek Harness **0.2.x**（Desktop 或 Web profile，需带 Web GUI 与设置页）。
 - 能访问本机的 DSH 数据目录（默认 `~/.dsh`）。
 
-### 从本地目录安装（推荐）
+### 从本地目录安装
 
 ```bash
 git clone https://github.com/CdLoveWm/dsh-prompt-scope.git
@@ -39,18 +39,56 @@ git clone https://github.com/CdLoveWm/dsh-prompt-scope.git
 3. 安装完成后 **刷新页面**，再打开 **设置 → 提示词**。
 4. 在插件列表里确认 `dsh-prompt-scope` 行处于启用状态。
 
-### 更新
+### 通过 dsh 命令安装（CLI 管理的 profile）
+
+`dsh plugin` 不是裸 pnpm：安装包之后会把 bundle 加入该 profile 的 `dsh.profile.bundles`，不需要再手改配置。适用于 `web` 等由 CLI 管理的 profile：
 
 ```bash
-cd dsh-prompt-scope
-git pull
+# 直接从这个 Git 仓库安装（不必先发布到 npm）
+dsh plugin --profile web add github:CdLoveWm/dsh-prompt-scope
+
+# 或者克隆到本地后用链接安装（改代码不用重装，重启 profile 生效）
+git clone https://github.com/CdLoveWm/dsh-prompt-scope.git
+dsh plugin --profile web add link:F:/path/to/dsh-prompt-scope
+
+# 发布到 npm 之后（见下方“发布到 npm”）
+dsh plugin --profile web add dsh-prompt-scope
 ```
 
-Host 代码更新后，在插件页把该插件禁用再启用（或重启 DSH）；前端代码更新后刷新页面即可。
+安装后用 `dsh web` 启动（已在运行就重启），刷新页面，打开 **设置 → 提示词**。
+
+> `desktop` profile 由桌面应用独占，`dsh plugin --profile desktop ...` 会被拒绝；桌面版请在 **设置 → 插件 → 添加插件** 中安装，或通过 `plugin_manager` 安装。
+
+### 更新
+
+- 通过 **本地目录 / 链接** 安装的：
+
+  ```bash
+  cd dsh-prompt-scope
+  git pull
+  ```
+
+- 通过 **Git 仓库地址** 安装的，重新执行一次安装（先移除再添加以拉到最新提交）：
+
+  ```bash
+  dsh plugin --profile web remove dsh-prompt-scope
+  dsh plugin --profile web add github:CdLoveWm/dsh-prompt-scope
+  ```
+
+- 通过 **npm** 安装的：
+
+  ```bash
+  dsh plugin --profile web add dsh-prompt-scope@latest
+  ```
+
+Host 代码更新后，在插件页把该插件禁用再启用（或重启 profile）；前端代码更新后刷新页面即可。
 
 ### 卸载
 
-在 **设置 → 插件** 中移除 `dsh-prompt-scope`。提示词数据保存在 `~/.dsh/prompt-scope.json`，需要彻底清理时手动删除该文件。
+- 桌面版：在 **设置 → 插件** 中移除 `dsh-prompt-scope`。
+- CLI：`dsh plugin --profile web remove dsh-prompt-scope`。
+
+提示词数据保存在 `~/.dsh/prompt-scope.json`，需要彻底清理时手动删除该文件。
 
 ## 使用
 
@@ -168,6 +206,17 @@ dsh-prompt-scope/
 - Host 改动：重启插件（插件页禁用/启用，或重启 DSH）。Client 改动：刷新页面。
 - 数据文件是 JSON，可手工编辑；页面打开时会重新读取。
 
+### 发布到 npm
+
+包名 `dsh-prompt-scope` 目前可用。登录 npm 后在本目录执行：
+
+```bash
+npm login
+npm publish --access public
+```
+
+发布后即可用 `dsh plugin --profile web add dsh-prompt-scope` 安装。发布前请把 `package.json` 的 `version` 递增。
+
 欢迎 issue / PR：<https://github.com/CdLoveWm/dsh-prompt-scope/issues>
 
 ## English
@@ -175,6 +224,7 @@ dsh-prompt-scope/
 **Prompt scope** adds user-maintained fixed instructions to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): a **global prompt** for every workspace and an optional **per-workspace prompt** for sessions inside one workspace directory (subdirectories included). Both are folded into the system prompt of each model request, so edits apply from the next request.
 
 - Install: clone this repository, then **Settings → Plugins → Add plugin** and pick the `dsh-prompt-scope` directory; refresh the page and open **Settings → Prompts**.
+- Or install from the CLI-managed profile: `dsh plugin --profile web add github:CdLoveWm/dsh-prompt-scope` (use `dsh-prompt-scope` after an npm release).
 - Data: `~/.dsh/prompt-scope.json` (override with `DSH_HOME` or `DSH_PROMPT_SCOPE_FILE`).
 - “Polish” rewrites a draft into a cleaner prompt with the default model; the previous text can be restored with Undo.
 - Prompts are sent to the model with every request and stored as plain text. They are not part of the session log.
