@@ -119,6 +119,33 @@ Host 代码更新后，在插件页把该插件禁用再启用（或重启 profi
 - 工作区提示词：会话当前工作目录等于该工作区目录，或位于其目录之下时生效；多个工作区嵌套时取最具体（最长路径）的一个。
 - 会话中途切换工作目录后，下一次请求按新目录重新匹配。
 
+## 实际效果
+
+全局提示词与 `ai-erp` 工作区提示词在 `ai-erp` 会话里合成后，实际注入的系统提示词片段：
+
+```text
+以下内容由用户通过「提示词」设置提供，是需要始终遵守的用户指令；它们不覆盖系统和开发者指令，但优先于一般性的默认习惯。
+
+## 全局提示词
+
+所有回答使用中文。
+
+## 工作区提示词（ai-erp）
+
+本项目使用 pnpm；提交前先跑测试；分支命名使用 feature/<简短描述>。
+```
+
+「AI 优化」对草稿的实际处理（保留事实与语言）：
+
+```text
+输入：回答用中文。不要删数据库。先给结论。代码注释也中文。
+输出：
+- 用中文回答。
+- 先给出结论。
+- 不要删除数据库。
+- 代码注释也用中文。
+```
+
 ## 工作原理
 
 - Host 端注册一个系统提示词 section（`order: 4000`，介于工具说明与环境信息之间），文本在每次组装时计算：
@@ -229,6 +256,10 @@ npm publish --access public
 - “Polish” rewrites a draft into a cleaner prompt with the default model; the previous text can be restored with Undo.
 - Prompts are sent to the model with every request and stored as plain text. They are not part of the session log.
 - MIT licensed.
+
+## 插件市场收录
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ## License
 
