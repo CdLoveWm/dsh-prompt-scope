@@ -50,7 +50,7 @@ Host 代码更新后，在插件页把该插件禁用再启用（或重启 DSH�
 
 ### 卸载
 
-在 **设置 → 插件** 中移除 `dsh-prompt-scope`。进度数据保存在 `~/.dsh/prompt-scope.json`，需要彻底清理时手动删除该文件。
+在 **设置 → 插件** 中移除 `dsh-prompt-scope`。提示词数据保存在 `~/.dsh/prompt-scope.json`，需要彻底清理时手动删除该文件。
 
 ## 使用
 
