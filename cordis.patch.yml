@@ -1,0 +1,3 @@
+- insert:
+    - id: prompt-scope
+      name: 'dsh-prompt-scope'

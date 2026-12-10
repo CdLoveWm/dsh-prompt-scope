@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Prompt scope",
+    "description": "Set fixed prompts for every workspace, or for one workspace only. Global and per-workspace text is folded into the system prompt of each request.",
+    "detail": "docs/DETAIL.md"
+  }
+}
